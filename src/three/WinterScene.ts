@@ -1073,9 +1073,14 @@ export class WinterScene {
       }
 
       if (!g.isOpen) {
-        g.root.position.y = g.baseY + g.hoverAmount * 0.06;
+        // A gentle idle shimmy makes every unopened present feel eager to be unwrapped.
+        // Each box has a slightly different rhythm; hover adds a little extra excitement.
+        const phase = g.index * 1.37;
+        const idleBounce = Math.sin(elapsed * 2.7 + phase) * 0.022;
+        const idleWiggle = Math.sin(elapsed * 3.6 + phase) * 0.012;
+        g.root.position.y = g.baseY + idleBounce + g.hoverAmount * 0.06;
         g.root.scale.setScalar(1 + g.hoverAmount * 0.05);
-        g.root.rotation.z = g.hoverAmount * Math.sin(elapsed * 12) * 0.04;
+        g.root.rotation.z = idleWiggle + g.hoverAmount * Math.sin(elapsed * 12 + phase) * 0.04;
         g.baseRingMat.opacity =
           (g.isFinal && !g.isLockedFinal ? 0.42 : 0.24) +
           Math.sin(elapsed * 2.5 + g.index) * 0.11 +
