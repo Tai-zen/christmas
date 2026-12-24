@@ -1,0 +1,62 @@
+<title>justthat.twin's Christmas card</title>
+<meta name="claude:search" content="An interactive 3D Christmas greeting card. A snowy night scene with a tree, snowmen, a penguin and an ice palace, where nine gift boxes open into Christmas and new year wishes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: full-screen night scene; greeting up top, controls along the bottom, one paper card in the middle. Single dark look. */
+:root{color-scheme:dark;--night:#060b18;--snow:#f4f7ff;--soft:#c3cfe8;--gold:#ffd98a;--berry:#b3203a;--paper:#fff8ee;--ink:#2b1c24;
+--display:'Mountains of Christmas','Cormorant Garamond',Georgia,serif;--body:'Nunito',system-ui,sans-serif}
+html,body{height:100%;overflow:hidden;background:var(--night);color:var(--snow);font-family:var(--body)}
+#scene{position:absolute;inset:0;touch-action:none}
+#scene canvas{display:block;cursor:grab}
+#scene,header,footer{transition:filter .6s ease}
+body.veiled :is(#scene,header,footer){filter:blur(16px)}
+@media (prefers-reduced-motion:reduce){#scene,header,footer{transition:none}}
+.layer{position:absolute;left:0;right:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none;text-align:center}
+.layer button,.card,.cover{pointer-events:auto}
+header{top:env(safe-area-inset-top,0px);padding-top:14px;text-shadow:0 2px 14px #000,0 0 4px #000}
+h1{font-family:var(--display);color:var(--gold);font-size:clamp(2rem,7vw,3.6rem);margin:0;line-height:1.05;text-wrap:balance}
+#sub{margin:4px auto 0;max-width:34rem;font-weight:600;font-size:clamp(.85rem,2.6vw,1rem);min-height:2.8em;text-wrap:balance}
+footer{bottom:env(safe-area-inset-bottom,0px);padding-bottom:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#count{margin:0;font-weight:800;font-size:.85rem;text-shadow:0 1px 8px #000;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button{font:800 .85rem var(--body);border:1px solid #ffffff44;background:#0e1831d9;color:var(--snow);border-radius:999px;padding:10px 14px;cursor:pointer}
+a#music{font:800 .85rem var(--body);border:1px solid #ffffff44;background:#0e1831d9;color:var(--snow);border-radius:999px;padding:10px 14px;text-decoration:none;pointer-events:auto}
+a#music:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#player{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 120px);width:200px;height:200px;border:0;border-radius:8px;z-index:4}
+button.main{background:var(--berry);border-color:var(--gold);font-size:1rem;padding:12px 22px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cover,.modal{position:absolute;inset:0;display:flex;padding:16px;overflow:auto;z-index:5}
+.cover{background:radial-gradient(ellipse at 50% 45%,#0b1226e8,#060b18b8)}
+.modal{background:#040814a6}
+.card{margin:auto;width:100%;max-width:26rem;background:var(--paper);color:var(--ink);border-radius:6px;padding:26px 22px;text-align:center;box-sizing:border-box;box-shadow:0 20px 60px #000a;outline:2px solid #d4a23c;outline-offset:-9px}
+.card h2{font-family:var(--display);color:var(--berry);font-size:2.2rem;margin:0 0 10px;line-height:1.1;text-wrap:balance}
+.card p{margin:0 0 16px;font-size:1.02rem;line-height:1.55}
+.card small{display:block;margin:0 0 16px;font-weight:800;color:#8a5b66}
+.card input{font:600 1rem var(--body);width:100%;box-sizing:border-box;padding:11px 14px;border-radius:999px;border:1px solid #c9a9b0;background:#fff;color:var(--ink);text-align:center;margin-bottom:12px}
+.card button{background:var(--berry);border-color:var(--berry)}
+.card button.quiet{background:transparent;color:var(--berry)}
+</style>
+<div id="scene" aria-label="3D winter scene with nine gift boxes"></div>
+<header class="layer"><h1 id="hi">Merry Christmas</h1><p id="sub" aria-live="polite"></p></header>
+<footer class="layer">
+  <p id="count" aria-live="polite"></p>
+  <button class="main" id="next">Open a gift</button>
+  <div class="row">
+    <button data-view="overview">Whole scene</button><button data-view="castle">Ice palace</button><button data-view="penguin">Penguin</button><button id="music" aria-pressed="false">Song: off</button>
+  </div>
+</footer>
+<div class="cover" id="cover">
+  <form class="card" id="start">
+    <h2>A Christmas card for you</h2>
+    <p>I don’t have money or gold, but I can give you this: nine little gifts under the tree, each one holding a wish just for you.</p>
+    <input id="name" maxlength="28" placeholder="Your name (optional)" aria-label="Your name" autocomplete="given-name">
+    <button class="main" type="submit">Come in</button>
+  </form>
+</div>
+<div class="modal" id="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="wt">
+    <h2 id="wt"></h2><p id="wm"></p><small id="wf"></small>
+    <div class="row"><button id="more">Next gift</button><button class="quiet" id="close">Back to the tree</button></div>
+  </div>
+</div>
