@@ -1073,14 +1073,24 @@ export class WinterScene {
       }
 
       if (!g.isOpen) {
-        // A gentle idle shimmy makes every unopened present feel eager to be unwrapped.
-        // Each box has a slightly different rhythm; hover adds a little extra excitement.
-        const phase = g.index * 1.37;
-        const idleBounce = Math.sin(elapsed * 2.7 + phase) * 0.022;
-        const idleWiggle = Math.sin(elapsed * 3.6 + phase) * 0.012;
-        g.root.position.y = g.baseY + idleBounce + g.hoverAmount * 0.06;
-        g.root.scale.setScalar(1 + g.hoverAmount * 0.05);
-        g.root.rotation.z = idleWiggle + g.hoverAmount * Math.sin(elapsed * 12 + phase) * 0.04;
+        // Noticeable, playful idle shaking: each gift has its own irregular-looking
+        // rhythm, with little bursts of faster wobbling between calmer moments.
+        const phase = g.index * 1.73;
+        const burstWave = Math.max(0, Math.sin(elapsed * 1.35 + phase));
+        const shakeBurst = Math.pow(burstWave, 5);
+        const fastWobble = Math.sin(elapsed * (10.5 + (g.index % 3) * 1.8) + phase * 2.1);
+        const sideWobble = Math.cos(elapsed * (8.2 + (g.index % 4) * 1.35) + phase * 1.4);
+        const idleBounce =
+          Math.sin(elapsed * 3.1 + phase) * 0.025 +
+          shakeBurst * (0.035 + Math.abs(fastWobble) * 0.035);
+        const idleWiggle =
+          Math.sin(elapsed * 4.2 + phase) * 0.025 +
+          fastWobble * shakeBurst * 0.105;
+        g.root.position.y = g.baseY + idleBounce + g.hoverAmount * 0.07;
+        g.root.scale.setScalar(1 + shakeBurst * 0.025 + g.hoverAmount * 0.05);
+        g.root.rotation.x = sideWobble * shakeBurst * 0.075;
+        g.root.rotation.y = fastWobble * shakeBurst * 0.09;
+        g.root.rotation.z = idleWiggle + g.hoverAmount * Math.sin(elapsed * 12 + phase) * 0.055;
         g.baseRingMat.opacity =
           (g.isFinal && !g.isLockedFinal ? 0.42 : 0.24) +
           Math.sin(elapsed * 2.5 + g.index) * 0.11 +
@@ -1089,7 +1099,7 @@ export class WinterScene {
       } else {
         g.root.position.y = g.baseY;
         g.root.scale.setScalar(1);
-        g.root.rotation.z = 0;
+        g.root.rotation.set(0, 0, 0);
         g.baseRingMat.opacity = 0.14;
         if (g.openProgress < 1) {
           g.openProgress = Math.min(1, g.openProgress + dt * 1.35);
