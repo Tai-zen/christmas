@@ -35,9 +35,7 @@ try {
 
 function refresh() {
   $('count').textContent = `${opened.size} of ${GIFTS.length} wishes opened`;
-  $('next').textContent = opened.size === 0 ? 'Open a gift'
-    : opened.size === GIFTS.length ? 'Start again'
-    : opened.size === last ? 'Open the golden gift' : 'Open the next gift';
+  // Gift interaction is handled directly in the 3D scene.
 }
 const nextIndex = () => GIFTS.findIndex((_, i) => !opened.has(i));
 
@@ -66,13 +64,6 @@ function close() {
   scene?.focusPreset('overview');
 }
 
-$('next').onclick = () => {
-  if (opened.size === GIFTS.length) {
-    opened.clear();
-    scene?.resetAllBoxes();
-    refresh();
-  } else open(nextIndex());
-};
 $('more').onclick = () => {
   if (opened.size === GIFTS.length) {
     close();
@@ -84,28 +75,14 @@ $('more').onclick = () => {
 };
 $('close').onclick = close;
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('modal').hidden) close(); });
-document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => {
-  b.onclick = () => scene?.focusPreset(b.dataset.view as 'overview' | 'castle' | 'penguin');
-});
-
 // Background music is served locally from the MP3 bundled with the site.
 const audio = $('background-music') as HTMLAudioElement;
 audio.volume = 0.35;
 async function setMusic(on: boolean) {
   if (on) {
-    try {
-      await audio.play();
-      $('music').textContent = 'Song: on';
-    } catch {
-      $('music').textContent = 'Tap to play song';
-    }
-  } else {
-    audio.pause();
-    $('music').textContent = 'Song: off';
-  }
-  $('music').setAttribute('aria-pressed', String(on && !audio.paused));
+    try { await audio.play(); } catch { /* Browser may block autoplay. */ }
+  } else audio.pause();
 }
-$('music').onclick = () => setMusic(audio.paused);
 
 $<HTMLFormElement>('start').onsubmit = (e) => {
   e.preventDefault();
