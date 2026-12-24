@@ -1,4 +1,4 @@
-<title>justthat.twin's Christmas card</title>
+ <title>justthat.twin's Christmas card</title>
 <meta name="claude:search" content="An interactive 3D Christmas greeting card. A snowy night scene with a tree, snowmen, a penguin and an ice palace, where nine gift boxes open into Christmas and new year wishes.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap">
@@ -21,11 +21,8 @@ footer{bottom:env(safe-area-inset-bottom,0px);padding-bottom:14px;display:flex;f
 #count{margin:0;font-weight:800;font-size:.85rem;text-shadow:0 1px 8px #000;font-variant-numeric:tabular-nums}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 button{font:800 .85rem var(--body);border:1px solid #ffffff44;background:#0e1831d9;color:var(--snow);border-radius:999px;padding:10px 14px;cursor:pointer}
-a#music{font:800 .85rem var(--body);border:1px solid #ffffff44;background:#0e1831d9;color:var(--snow);border-radius:999px;padding:10px 14px;text-decoration:none;pointer-events:auto}
-a#music:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#player{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 120px);width:200px;height:200px;border:0;border-radius:8px;z-index:4}
-button.main{background:var(--berry);border-color:var(--gold);font-size:1rem;padding:12px 22px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.main{background:var(--berry);border-color:var(--gold);font-size:1rem;padding:12px 22px}
 .cover,.modal{position:absolute;inset:0;display:flex;padding:16px;overflow:auto;z-index:5}
 .cover{background:radial-gradient(ellipse at 50% 45%,#0b1226e8,#060b18b8)}
 .modal{background:#040814a6}
@@ -46,6 +43,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
     <button data-view="overview">Whole scene</button><button data-view="castle">Ice palace</button><button data-view="penguin">Penguin</button><button id="music" aria-pressed="false">Song: off</button>
   </div>
 </footer>
+<audio id="background-music" src="/music.mp3" preload="auto" loop></audio>
 <div class="cover" id="cover">
   <form class="card" id="start">
     <h2>A Christmas card for you</h2>
