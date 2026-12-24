@@ -88,35 +88,24 @@ document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => {
   b.onclick = () => scene?.focusPreset(b.dataset.view as 'overview' | 'castle' | 'penguin');
 });
 
-// Song: the official upload, streamed by YouTube. The claude.ai viewer blocks embeds, so there it is a link.
-declare const EMBED: boolean;
-const SONG = 'cZHaBYb7Q2c';
-const canEmbed = EMBED && location.protocol.startsWith('http');
-function setMusic(on: boolean) {
-  if (!canEmbed) return;
-  document.getElementById('player')?.remove();
+// Background music is served locally from the MP3 bundled with the site.
+const audio = $('background-music') as HTMLAudioElement;
+audio.volume = 0.35;
+async function setMusic(on: boolean) {
   if (on) {
-    const f = document.createElement('iframe');
-    f.id = 'player';
-    f.src = `https://www.youtube.com/embed/${SONG}?autoplay=1&loop=1&playlist=${SONG}&playsinline=1`;
-    f.allow = 'autoplay; encrypted-media';
-    f.title = 'Everybody Loves Christmas';
-    document.body.append(f);
+    try {
+      await audio.play();
+      $('music').textContent = 'Song: on';
+    } catch {
+      $('music').textContent = 'Tap to play song';
+    }
+  } else {
+    audio.pause();
+    $('music').textContent = 'Song: off';
   }
-  $('music').textContent = `Song: ${on ? 'on' : 'off'}`;
-  $('music').setAttribute('aria-pressed', String(on));
+  $('music').setAttribute('aria-pressed', String(on && !audio.paused));
 }
-if (canEmbed) {
-  $('music').onclick = () => setMusic(!document.getElementById('player'));
-} else {
-  const link = document.createElement('a');
-  link.id = 'music';
-  link.href = `https://www.youtube.com/watch?v=${SONG}`;
-  link.target = '_blank';
-  link.rel = 'noopener';
-  link.textContent = 'Play our song';
-  $('music').replaceWith(link);
-}
+$('music').onclick = () => setMusic(audio.paused);
 
 $<HTMLFormElement>('start').onsubmit = (e) => {
   e.preventDefault();
@@ -127,7 +116,7 @@ $<HTMLFormElement>('start').onsubmit = (e) => {
   document.body.classList.remove('veiled');
   scene?.setLocked(false);
   scene?.playUnlockCelebration();
-  setMusic(true);
+  void setMusic(true);
 };
 const to = params.get('to');
 if (to) $<HTMLInputElement>('name').value = to.slice(0, 28);
