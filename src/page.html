@@ -33,8 +33,64 @@ button.main{background:var(--berry);border-color:var(--gold);font-size:1rem;padd
 .card input{font:600 1rem var(--body);width:100%;box-sizing:border-box;padding:11px 14px;border-radius:999px;border:1px solid #c9a9b0;background:#fff;color:var(--ink);text-align:center;margin-bottom:12px}
 .card button{background:var(--berry);border-color:var(--berry)}
 .card button.quiet{background:transparent;color:var(--berry)}
+
+/* Cheerful animated elves, kept to the outer edges so the gifts stay clear. */
+.dancers{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.dancer{position:absolute;width:clamp(66px,8.5vw,112px);transform-origin:50% 90%;filter:drop-shadow(0 7px 10px #0008);animation:elf-hop 1.15s ease-in-out infinite}
+.dancer svg{display:block;width:100%;height:auto;overflow:visible}
+.dancer.a{left:clamp(5px,4vw,54px);bottom:clamp(82px,13vh,130px);--coat:#16865c;--trim:#f4d37d;--skin:#f0c6a2;animation-delay:-.2s}
+.dancer.b{right:clamp(5px,5vw,64px);bottom:clamp(90px,15vh,145px);width:clamp(62px,7.5vw,98px);--coat:#bd3548;--trim:#f3d06f;--skin:#b97850;animation-delay:-.65s;animation-duration:1.32s}
+.dancer.c{right:clamp(80px,16vw,210px);bottom:clamp(76px,11vh,112px);width:clamp(56px,6.5vw,84px);--coat:#326da2;--trim:#b8e4ff;--skin:#e5b58d;animation-delay:-.9s;animation-duration:1.04s}
+.dancer .arm-l{transform-origin:45px 68px;animation:elf-left .68s ease-in-out infinite alternate}
+.dancer .arm-r{transform-origin:83px 68px;animation:elf-right .72s ease-in-out infinite alternate}
+.dancer .leg-l{transform-origin:57px 111px;animation:elf-step .48s ease-in-out infinite alternate}
+.dancer .leg-r{transform-origin:72px 111px;animation:elf-step .48s ease-in-out infinite alternate-reverse}
+.dancer.b .arm-l{animation-delay:-.3s}.dancer.c .arm-r{animation-delay:-.4s}
+@keyframes elf-hop{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+@keyframes elf-left{from{transform:rotate(-28deg)}to{transform:rotate(32deg)}}
+@keyframes elf-right{from{transform:rotate(28deg)}to{transform:rotate(-34deg)}}
+@keyframes elf-step{from{transform:rotate(-12deg)}to{transform:rotate(13deg)}}
+@media(max-width:620px){.dancer{width:60px}.dancer.a{left:0;bottom:88px}.dancer.b{right:0;bottom:92px;width:58px}.dancer.c{display:none}}
+@media(prefers-reduced-motion:reduce){.dancer,.dancer *{animation:none!important}}
 </style>
 <div id="scene" aria-label="3D winter scene with nine gift boxes"></div>
+<div class="dancers" aria-hidden="true"><div class="dancer a"><svg viewBox="0 0 128 160" aria-hidden="true">
+<ellipse cx="64" cy="151" rx="25" ry="5" fill="#020817" opacity=".45"/>
+<g class="leg-l"><path d="M56 111L50 137" stroke="var(--skin)" stroke-width="10" stroke-linecap="round"/><path d="M48 137q-13 4-10 11h23q4-8-6-11" fill="#29385e"/></g>
+<g class="leg-r"><path d="M72 111L79 137" stroke="var(--skin)" stroke-width="10" stroke-linecap="round"/><path d="M75 137q-5 10 5 11h22q0-9-17-11" fill="#29385e"/></g>
+<path d="M42 67Q64 57 86 67L91 116Q64 130 37 116Z" fill="var(--coat)" stroke="var(--trim)" stroke-width="2"/>
+<path d="M43 104Q64 114 87 104L91 116Q64 132 37 116Z" fill="var(--trim)"/><path d="M60 69h8v39h-8z" fill="#fff0d0"/>
+<g class="arm-l"><path d="M45 72L26 50" stroke="var(--skin)" stroke-width="10" stroke-linecap="round"/><path d="M26 50l-7-9" stroke="var(--coat)" stroke-width="13" stroke-linecap="round"/><circle cx="18" cy="39" r="7" fill="var(--skin)"/></g>
+<g class="arm-r"><path d="M83 72L103 52" stroke="var(--skin)" stroke-width="10" stroke-linecap="round"/><path d="M103 52l6-9" stroke="var(--coat)" stroke-width="13" stroke-linecap="round"/><circle cx="111" cy="40" r="7" fill="var(--skin)"/></g>
+<circle cx="64" cy="48" r="23" fill="var(--skin)"/><path d="M42 43Q42 20 65 21Q88 22 87 44L78 38Q62 45 47 38Z" fill="#493126"/>
+<path d="M41 32Q29 17 54 7Q70 1 91 13L82 25Q67 19 55 31Z" fill="var(--coat)" stroke="var(--trim)" stroke-width="2"/><path d="M87 13l12 4-12 7" fill="var(--trim)"/>
+<circle cx="48" cy="47" r="2.5" fill="#2b2028"/><circle cx="77" cy="47" r="2.5" fill="#2b2028"/><path d="M57 58q7 6 14 0" fill="none" stroke="#a34d4d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="64" cy="84" r="3" fill="var(--trim)"/><circle cx="64" cy="98" r="3" fill="var(--trim)"/>
+</svg></div><div class="dancer b"><svg viewBox="0 0 128 160" aria-hidden="true">
+<ellipse cx="64" cy="151" rx="25" ry="5" fill="#020817" opacity=".45"/>
+<g class="leg-l"><path d="M56 111L50 137" stroke="var(--skin)" stroke-width="10" stroke-linecap="round"/><path d="M48 137q-13 4-10 11h23q4-8-6-11" fill="#29385e"/></g>
+<g class="leg-r"><path d="M72 111L79 137" stroke="var(--skin)" stroke-width="10" stroke-linecap="round"/><path d="M75 137q-5 10 5 11h22q0-9-17-11" fill="#29385e"/></g>
+<path d="M42 67Q64 57 86 67L91 116Q64 130 37 116Z" fill="var(--coat)" stroke="var(--trim)" stroke-width="2"/>
+<path d="M43 104Q64 114 87 104L91 116Q64 132 37 116Z" fill="var(--trim)"/><path d="M60 69h8v39h-8z" fill="#fff0d0"/>
+<g class="arm-l"><path d="M45 72L26 50" stroke="var(--skin)" stroke-width="10" stroke-linecap="round"/><path d="M26 50l-7-9" stroke="var(--coat)" stroke-width="13" stroke-linecap="round"/><circle cx="18" cy="39" r="7" fill="var(--skin)"/></g>
+<g class="arm-r"><path d="M83 72L103 52" stroke="var(--skin)" stroke-width="10" stroke-linecap="round"/><path d="M103 52l6-9" stroke="var(--coat)" stroke-width="13" stroke-linecap="round"/><circle cx="111" cy="40" r="7" fill="var(--skin)"/></g>
+<circle cx="64" cy="48" r="23" fill="var(--skin)"/><path d="M42 43Q42 20 65 21Q88 22 87 44L78 38Q62 45 47 38Z" fill="#493126"/>
+<path d="M41 32Q29 17 54 7Q70 1 91 13L82 25Q67 19 55 31Z" fill="var(--coat)" stroke="var(--trim)" stroke-width="2"/><path d="M87 13l12 4-12 7" fill="var(--trim)"/>
+<circle cx="48" cy="47" r="2.5" fill="#2b2028"/><circle cx="77" cy="47" r="2.5" fill="#2b2028"/><path d="M57 58q7 6 14 0" fill="none" stroke="#a34d4d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="64" cy="84" r="3" fill="var(--trim)"/><circle cx="64" cy="98" r="3" fill="var(--trim)"/>
+</svg></div><div class="dancer c"><svg viewBox="0 0 128 160" aria-hidden="true">
+<ellipse cx="64" cy="151" rx="25" ry="5" fill="#020817" opacity=".45"/>
+<g class="leg-l"><path d="M56 111L50 137" stroke="var(--skin)" stroke-width="10" stroke-linecap="round"/><path d="M48 137q-13 4-10 11h23q4-8-6-11" fill="#29385e"/></g>
+<g class="leg-r"><path d="M72 111L79 137" stroke="var(--skin)" stroke-width="10" stroke-linecap="round"/><path d="M75 137q-5 10 5 11h22q0-9-17-11" fill="#29385e"/></g>
+<path d="M42 67Q64 57 86 67L91 116Q64 130 37 116Z" fill="var(--coat)" stroke="var(--trim)" stroke-width="2"/>
+<path d="M43 104Q64 114 87 104L91 116Q64 132 37 116Z" fill="var(--trim)"/><path d="M60 69h8v39h-8z" fill="#fff0d0"/>
+<g class="arm-l"><path d="M45 72L26 50" stroke="var(--skin)" stroke-width="10" stroke-linecap="round"/><path d="M26 50l-7-9" stroke="var(--coat)" stroke-width="13" stroke-linecap="round"/><circle cx="18" cy="39" r="7" fill="var(--skin)"/></g>
+<g class="arm-r"><path d="M83 72L103 52" stroke="var(--skin)" stroke-width="10" stroke-linecap="round"/><path d="M103 52l6-9" stroke="var(--coat)" stroke-width="13" stroke-linecap="round"/><circle cx="111" cy="40" r="7" fill="var(--skin)"/></g>
+<circle cx="64" cy="48" r="23" fill="var(--skin)"/><path d="M42 43Q42 20 65 21Q88 22 87 44L78 38Q62 45 47 38Z" fill="#493126"/>
+<path d="M41 32Q29 17 54 7Q70 1 91 13L82 25Q67 19 55 31Z" fill="var(--coat)" stroke="var(--trim)" stroke-width="2"/><path d="M87 13l12 4-12 7" fill="var(--trim)"/>
+<circle cx="48" cy="47" r="2.5" fill="#2b2028"/><circle cx="77" cy="47" r="2.5" fill="#2b2028"/><path d="M57 58q7 6 14 0" fill="none" stroke="#a34d4d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="64" cy="84" r="3" fill="var(--trim)"/><circle cx="64" cy="98" r="3" fill="var(--trim)"/>
+</svg></div></div>
 <header class="layer"><h1 id="hi">Merry Christmas</h1><p id="sub" aria-live="polite"></p></header>
 <footer class="layer">
   <p id="count" aria-live="polite"></p>
